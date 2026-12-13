@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hóa học 12 — AMINO ACID, PEPTIDE, PROTEIN</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <!-- Firebase SDKs -->
+    <script>
+window.saveScore=async(stt,name,cls,score,correct)=>{try{const a=JSON.parse(localStorage.getItem('amino12_scores')||'[]');a.push({stt,name,class:cls,score,correct,total:gameQuestions.length,topic:practiceLabel(),timestamp:new Date().toISOString()});localStorage.setItem('amino12_scores',JSON.stringify(a));return {success:true,mode:'offline'}}catch(e){return {success:false}}};
+window.listenToScores=cb=>cb(JSON.parse(localStorage.getItem('amino12_scores')||'[]'));
+</script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;900&display=swap');
+
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background: #000000;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .option-btn {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            
+            border-color: #6366f1;
+        }
+        .option-btn.correct {
+            background: #22c55e !important;
+            border-color: #15803d !important;
+            color: white;
+            box-shadow: 0 0 15px #22c55e;
+            z-index: 10;
+        }
+        .option-btn.wrong {
+            background: #ef4444 !important;
+            border-color: #b91c1c !important;
+            color: white;
+            opacity: 0.6;
+        }
+
+        .game-container {
+            width: 100%;
+            max-width: 177.78vh;
+            aspect-ratio: 16/9;
+            max-height: 100vh;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        input {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            transition: all 0.3s;
+        }
+        input:focus {
+            outline: none;
+            border-color: #6366f1;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .custom-scroll::-webkit-scrollbar { width: 6px; }
+        .custom-scroll::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); }
+        .custom-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 3px; }
+        
+        sup { font-size: 0.7em; vertical-align: super; }
+        sub { font-size: 0.7em; vertical-align: sub; }
+
+        @media (max-width: 768px) {
+            body { padding: 0; }
+            .game-container { aspect-ratio: auto; height: 100vh; border-radius: 0; }
+        }
+    
+.option-btn:nth-child(1){background:#fbd2e2;border-color:#efb0ca}
+.option-btn:nth-child(2){background:#cee9f9;border-color:#a4cee7}
+.option-btn:nth-child(3){background:#ffdfc4;border-color:#f1bd94}
+.option-btn:nth-child(4){background:#fff0b5;border-color:#e8d58a}
+.option-btn{color:#243047!important}
+.option-btn:hover:not(:disabled){filter:brightness(1.04);border-color:#6366f1}
+.option-btn>span:first-child{background:rgba(255,255,255,.65);border-color:rgba(36,48,71,.2);color:#243047}
+.option-btn.correct,.option-btn.wrong{color:#fff!important}
+.option-btn.wrong{opacity:1}
+
+.next-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0;padding-top:10px;color:#a5b4fc;font-size:14px}
+.next-bar button,.send-score,#answer-feedback button,.share-card button{border:0;border-radius:12px;background:#4f46e5;color:white;font-weight:700;padding:12px 20px;cursor:pointer}
+.next-bar button:disabled{opacity:.4;cursor:default}
+#answer-feedback{position:absolute;left:0;right:0;bottom:0;z-index:40;max-height:78%;overflow:auto;background:#152238;border:2px solid #f5b6cf;border-radius:20px;padding:24px;box-shadow:0 -16px 40px #0008;color:#f8fafc;text-align:left}
+#answer-feedback h3{color:#fde68a;font-size:26px;font-weight:900;margin-bottom:12px}
+#feedback-content{font-size:clamp(17px,1.7vw,25px);line-height:1.55;margin-bottom:20px;white-space:pre-line}
+#feedback-content .source-note{font-size:14px;color:#a5b4fc;margin-top:15px}
+#end-screen{overflow-y:auto}#end-screen>.fa-trophy{font-size:40px;margin-bottom:12px}#end-screen h2{font-size:30px;margin-bottom:12px}#end-screen>.bg-slate-800{padding:16px;margin-bottom:12px}#save-status{margin-bottom:12px;font-size:14px}.send-score{margin-bottom:14px;background:#0f766e}
+#share-result:not([hidden]){display:flex;position:fixed;inset:0;background:#000b;align-items:center;justify-content:center;z-index:100;padding:20px}.share-card{width:min(600px,100%);max-height:90vh;overflow:auto;background:#182338;border:1px solid #64748b;border-radius:20px;padding:24px}.share-card h2{font-size:26px;font-weight:bold}.share-card p{color:#cbd5e1;margin:12px 0}.share-card textarea{width:100%;border-radius:12px;padding:14px;background:#0f172a;color:white;border:1px solid #64748b}.share-card>div{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+@media(max-width:600px){.next-bar span{font-size:11px}.next-bar button{font-size:13px;padding:10px}.game-container{height:100dvh!important}#answer-feedback{padding:16px}#end-screen{justify-content:flex-start;padding-top:20px}.share-card{padding:16px}}
+
+#question-panel{background:#12365a;border-color:#275481}#question-text{color:#facc15!important;text-shadow:none}
+
+#question-text{transition:none!important;line-height:1.2;font-size:48px;font-weight:900;flex:0 0 auto;overflow-wrap:normal}
+#question-text sub,#question-text sup,.option-btn sub,.option-btn sup{font-size:.65em;line-height:0;position:relative;vertical-align:baseline}
+#question-text sub,.option-btn sub{bottom:-.25em}#question-text sup,.option-btn sup{top:-.5em}
+#question-panel{padding:16px 24px;height:42%;min-height:0;scrollbar-gutter:stable}
+#question-panel.long-question{height:58%}
+#game-screen>.flex.justify-between{height:10%;margin-bottom:12px}
+.option-btn:hover:not(:disabled){background-color:var(--pastel)!important}
+.option-btn:nth-child(1){--pastel:#fbd2e2}.option-btn:nth-child(2){--pastel:#cee9f9}.option-btn:nth-child(3){--pastel:#ffdfc4}.option-btn:nth-child(4){--pastel:#fff0b5}
+@media(max-width:600px){#question-panel{padding:14px;height:42%}#question-panel.long-question{height:52%}#question-text{text-align:left}.option-btn{padding:10px!important}#game-screen>.flex.justify-between{height:9%;margin-bottom:8px}}
+
+#answer-feedback{left:auto;right:0;bottom:64px;width:min(430px,calc(100% - 12px));max-height:48%;padding:18px;border-radius:18px;box-shadow:0 8px 32px #0007}
+#answer-feedback h3{font-size:22px;margin-bottom:10px}
+#feedback-content{font-size:18px;line-height:1.45;margin-bottom:14px}
+#answer-feedback button{font-size:15px;padding:10px 14px;width:100%}
+@media(max-width:600px){#answer-feedback{right:0;bottom:58px;width:min(340px,calc(100% - 8px));max-height:52%;padding:14px}#answer-feedback h3{font-size:20px}#feedback-content{font-size:16px}}
+
+.next-bar #sound-toggle{background:#253751;border:1px solid #64748b;padding:10px 12px;font-size:13px;white-space:nowrap}.next-bar #answer-status{flex:1;text-align:center}@media(max-width:600px){.next-bar #sound-toggle{font-size:11px;padding:9px 7px}.next-bar{gap:6px}.next-bar #answer-status{display:none}}
+
+.next-bar #home-during-game{background:#253751;border:1px solid #64748b;font-size:13px;padding:10px 12px;white-space:nowrap}
+#home-confirm:not([hidden]){display:flex;position:fixed;inset:0;z-index:150;align-items:center;justify-content:center;background:#000a;padding:20px}
+.home-confirm-card{background:#17243a;border:1px solid #64748b;border-radius:20px;padding:24px;max-width:480px;color:#fff;box-shadow:0 15px 60px #0007}.home-confirm-card h2{font-size:24px;font-weight:800;margin-bottom:12px}.home-confirm-card p{font-size:17px;line-height:1.5;color:#dbeafe;margin-bottom:22px}.home-confirm-card>div{display:flex;gap:10px;flex-wrap:wrap}.home-confirm-card button{padding:12px 16px;border-radius:12px;font-weight:bold;background:#334155}.home-confirm-card button:last-child{background:#4f46e5}
+@media(max-width:600px){.next-bar #home-during-game{font-size:11px;padding:9px 7px}.next-bar #sound-toggle{font-size:0;min-width:38px;width:38px;padding:9px 4px}.next-bar #sound-toggle:before{content:attr(data-icon);font-size:17px}.next-bar #next-question{margin-left:auto;white-space:nowrap;font-size:12px;padding:10px 8px}}
+
+.question-structure{display:block;margin:10px auto 0;max-width:100%;height:110px;object-fit:contain;background:#fff;border-radius:10px;padding:5px}
+.answer-structure{display:block;width:auto;max-width:100%;height:100px;object-fit:contain;background:#fff;border-radius:8px;padding:4px}
+.hint-structure{display:block;max-width:100%;height:80px;object-fit:contain;background:white;border-radius:8px;margin-top:6px}
+@media(max-width:600px){.question-structure{height:95px}.answer-structure{height:75px}}
+
+#school-brand{position:absolute;top:14px;left:22px;z-index:55;text-align:left;line-height:1.4;pointer-events:none}
+#school-brand>div:first-child{font-size:18px;font-weight:800;color:#fff}
+#school-brand>div:last-child{font-size:15px;font-weight:600;color:#a5e5ff}
+#game-screen{padding-top:42px;box-sizing:border-box}
+#login-screen{padding-top:70px!important}
+#end-screen{padding-top:70px!important}
+@media(max-width:600px){#school-brand{top:10px;left:16px}#school-brand>div:first-child{font-size:15px}#school-brand>div:last-child{font-size:13px}#game-screen{padding-top:46px}#login-screen{padding-top:64px!important}}
+
+#sheet-send-status{max-width:480px;padding:0 14px;margin:0 0 12px;line-height:1.4;font-size:15px}#sheet-send-status.success{color:#6ee7b7}#sheet-send-status.error{color:#fda4af}#sheet-send-status.sending{color:#bae6fd}.send-score:disabled{opacity:.7;cursor:default}
+</style>
+</head>
+<body>
+
+    <div class="game-container glass-panel rounded-3xl overflow-hidden p-4 md:p-8 shadow-2xl">
+        <div id="school-brand"><div>Trường THPT Đức Trọng</div><div>Ôn tập Hoá Học - Mrs Nga</div></div>
+        
+        <style>#login-screen{overflow-y:auto;justify-content:center;padding-top:24px;padding-bottom:24px}#login-screen>.animate-bounce{display:none}#login-screen h1{font-size:clamp(25px,2.7vw,36px);line-height:1.35;letter-spacing:.01em;margin:0;padding:4px 0 8px;text-wrap:balance}#login-screen>p{margin-bottom:14px}#login-screen .space-y-4> *+*{margin-top:10px}#login-screen>.bg-slate-800\/50{padding:18px}select{color:white;background:#1e293b}option{background:#1e293b}sub,sup{font-size:.65em} @media(max-height:650px){#login-screen{padding-top:20px}#login-screen input{padding:8px}#login-screen .mb-6{margin-bottom:8px}}</style><!-- LOGIN SCREEN -->
+        <div id="login-screen" class="absolute inset-0 z-50 flex flex-col items-center justify-center bg-slate-900/95 text-center p-4">
+          <div class="bg-slate-800/50 p-6 rounded-2xl border border-slate-700 w-full max-w-md shadow-xl">
+            <div class="space-y-4 text-left">
+              <h1 class="text-center font-black text-yellow-300">AMINO ACID,<br>PEPTIDE, PROTEIN</h1><p class="text-center text-slate-300">60 câu hỏi</p>
+              <div><label for="input-name" class="text-sm text-slate-300 font-bold">Họ và tên</label><input id="input-name" type="text" autocomplete="name" class="w-full px-4 py-3 rounded-xl mt-2 text-lg font-semibold" placeholder="Nhập họ và tên..."></div>
+              <div><label for="input-class" class="text-sm text-slate-300 font-bold">Lớp</label><input id="input-class" type="text" class="w-full px-4 py-3 rounded-xl mt-2 text-lg font-semibold" placeholder="Nhập lớp..."></div>
+              <button onclick="checkLogin()" class="w-full py-3 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl font-bold text-xl transition">BẮT ĐẦU</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PASSWORD MODAL -->
+        <div id="password-modal" class="hidden absolute inset-0 z-[60] flex items-center justify-center bg-black/90 backdrop-blur-md p-4">
+            <div class="bg-slate-800 p-6 rounded-2xl border border-slate-600 w-full max-w-sm shadow-2xl animate-fade-in">
+                <h3 class="text-xl font-bold text-white mb-2 text-center">Đăng Nhập Quản Lý</h3>
+                <p class="text-slate-400 text-sm text-center mb-6">Mật khẩu mặc định: 123456</p>
+                <input type="password" id="teacher-pwd" class="w-full px-4 py-3 rounded-xl mb-4 text-lg font-semibold text-center tracking-widest" placeholder="******">
+                <div id="pwd-error" class="text-red-400 text-sm mb-4 hidden text-center font-bold">Mật khẩu không đúng!</div>
+                <div class="flex space-x-3">
+                    <button onclick="closePasswordModal()" class="flex-1 py-3 bg-slate-700 hover:bg-slate-600 text-white rounded-xl font-bold">Hủy</button>
+                    <button onclick="verifyTeacherPassword()" class="flex-1 py-3 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-bold">Xác nhận</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TEACHER SCREEN -->
+        <div id="teacher-screen" class="hidden absolute inset-0 z-50 flex flex-col bg-slate-900 text-white p-4 md:p-6">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 border-b border-slate-700 pb-4 gap-4">
+                <h2 class="text-xl md:text-3xl font-bold text-yellow-400"><i class="fas fa-database mr-2"></i>Bảng Điểm Hóa 12</h2>
+                <div class="flex gap-2 w-full md:w-auto">
+                    <button onclick="exportToCSV()" class="flex-1 px-4 py-3 bg-green-600 rounded-lg hover:bg-green-500 font-bold text-sm flex items-center justify-center">
+                        <i class="fas fa-download mr-2"></i> Xuất Excel
+                    </button>
+                    <button onclick="logoutTeacher()" class="px-4 py-3 bg-slate-700 rounded-lg hover:bg-slate-600 font-bold text-sm">
+                        Thoát
+                    </button>
+                </div>
+            </div>
+            <div class="flex-grow overflow-hidden bg-slate-800 rounded-xl border border-slate-700 flex flex-col">
+                <div class="grid grid-cols-12 gap-2 bg-slate-700 p-3 font-bold text-slate-300 text-[10px] md:text-sm uppercase tracking-wider sticky top-0 z-10">
+                    <div class="col-span-2 md:col-span-1 text-center text-yellow-300">STT</div>
+                    <div class="col-span-5 md:col-span-4">Họ Tên</div>
+                    <div class="col-span-2 text-center">Lớp</div>
+                    <div class="col-span-3 md:col-span-2 text-center">Điểm</div>
+                    <div class="hidden md:block col-span-3 text-right">Thời gian</div>
+                </div>
+                <div id="score-list" class="flex-grow overflow-y-auto custom-scroll p-2 space-y-1">
+                    <div class="text-center text-slate-500 py-10 flex flex-col items-center"><i class="fas fa-spinner fa-spin text-2xl mb-2"></i> Đang tải...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- GAME SCREEN -->
+        <div id="game-screen" class="hidden flex-col h-full relative">
+            <div class="flex justify-between items-center mb-2 md:mb-4 shrink-0 h-[10%] md:h-[15%]">
+                <div class="flex items-center gap-3 w-2/3">
+                    <div class="w-12 h-12 md:w-16 md:h-16 rounded-xl bg-indigo-600 flex items-center justify-center font-black text-xl md:text-3xl shadow-lg border border-indigo-400 shrink-0">
+                        <span id="current-q">1</span><span class="text-xs md:text-lg opacity-60">/<span id="total-q">...</span></span>
+                    </div>
+                    <div class="w-full">
+                        <div class="flex justify-between text-[10px] md:text-xs text-indigo-300 uppercase font-bold mb-1">
+                            <span id="player-info" class="text-white truncate max-w-[150px]">Player</span>
+                        </div>
+                        <div class="w-full h-2 md:h-3 bg-slate-700 rounded-full overflow-hidden">
+                            <div id="progress-bar" class="h-full bg-cyan-400 w-0 transition-all duration-300"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-slate-800/80 px-4 py-2 rounded-lg border border-slate-700 text-right">
+                    <div class="text-[10px] md:text-sm text-slate-400 uppercase font-bold">Điểm</div>
+                    <div class="text-2xl md:text-4xl font-black text-yellow-400 leading-none" id="score">0</div>
+                </div>
+            </div>
+            <div class="flex-grow flex flex-col overflow-hidden h-[90%] md:h-[85%] gap-3 md:gap-4">
+                <div id="question-panel" class="bg-white/10 p-4 md:p-8 rounded-3xl shadow-inner border border-white/5 shrink-0 h-[40%] flex items-center justify-center overflow-y-auto custom-scroll">
+                    <h2 id="question-text" class="w-full"></h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 grid-rows-4 md:grid-rows-2 gap-3 md:gap-4 flex-grow overflow-hidden pb-1" id="options-container"></div>
+            </div>
+            <div class="next-bar"><button id="home-during-game" type="button" onclick="openHomeConfirm()">⌂ Màn hình chính</button><button id="sound-toggle" data-icon="🔊" type="button" onclick="toggleSound()" aria-pressed="true" aria-label="Âm thanh: Bật">🔊 Âm thanh: Bật</button><span id="answer-status">Chọn đáp án để tiếp tục</span><button id="next-question" onclick="nextQuestion()" disabled>Câu tiếp theo →</button></div>
+            <section id="answer-feedback" hidden aria-live="polite"><h3>Trợ lý ảo Hoá 12</h3><div id="feedback-content"></div><button onclick="nextQuestion()">Đã hiểu · Câu tiếp theo →</button></section>
+        </div>
+
+        <!-- END SCREEN -->
+        <div id="end-screen" class="hidden absolute inset-0 z-50 flex flex-col items-center justify-center bg-slate-900/95 text-center p-6">
+            <i class="fas fa-trophy text-6xl md:text-8xl text-yellow-400 mb-6 drop-shadow-lg animate-pulse"></i>
+            <h2 class="text-4xl md:text-5xl font-black text-white mb-6">HOÀN THÀNH</h2>
+            <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 w-full max-w-sm mb-8">
+                <div class="flex justify-between items-center border-b border-slate-700 pb-2 mb-2">
+                    <span class="text-slate-400">Học sinh</span>
+                    <span id="final-name" class="text-white font-bold text-lg"></span>
+                </div>
+                <div class="flex justify-between items-center border-b border-slate-700 pb-2 mb-2">
+                    <span class="text-slate-400">Lớp</span>
+                    <span><span id="final-class" class="font-bold text-cyan-400"></span><span id="final-stt" hidden></span></span>
+                </div>
+                <div class="flex justify-between items-center pt-2">
+                    <span class="text-slate-400">Tổng điểm</span>
+                    <span class="text-4xl font-black text-yellow-400" id="final-score">0</span>
+                </div>
+            </div>
+            <p id="result-detail" class="text-cyan-200 mb-4"></p>
+            <button id="send-teacher-result" onclick="sendTeacherResult()" class="send-score">Gửi điểm cho GV</button><p id="sheet-send-status" role="status" aria-live="polite"></p>
+            <div class="text-base font-bold mb-8 h-8 flex items-center justify-center" id="save-status">
+                <i class="fas fa-spinner fa-spin mr-2"></i>Đang lưu kết quả...
+            </div>
+            <button onclick="location.reload()" class="w-full max-w-sm py-3 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl font-bold text-lg shadow-lg">
+                <i class="fas fa-home mr-2"></i> Về Màn Hình Chính
+            </button>
+        </div>
+
+    </div>
+
+    <div id="home-confirm" hidden role="dialog" aria-modal="true" aria-labelledby="home-confirm-title"><div class="home-confirm-card"><h2 id="home-confirm-title">Quay lại màn hình chính?</h2><p>Bài đang làm chưa hoàn thành và chưa được gửi điểm. Nếu quay lại, lần làm này sẽ kết thúc.</p><div><button type="button" onclick="closeHomeConfirm()">Tiếp tục làm bài</button><button type="button" onclick="returnToHome()">Về màn hình chính</button></div></div></div>
+    <div id="share-result" hidden role="dialog" aria-modal="true" aria-label="Gửi điểm cho giáo viên"><div class="share-card"><h2>Gửi điểm cho GV</h2><p>Kiểm tra kết quả rồi chọn chia sẻ hoặc sao chép để gửi cho giáo viên.</p><textarea id="result-message" readonly rows="9"></textarea><div><button onclick="shareResult()">Chia sẻ kết quả</button><button onclick="copyResult()">Sao chép</button><button onclick="downloadResult()">Tải kết quả</button><button onclick="document.getElementById('share-result').hidden=true">Đóng</button></div><p id="share-status" role="status"></p></div></div>
+    <script>
+        // --- STUDENT INFO ---
+        let currentPlayer = { name: "", class: "", stt: "" };
+        let teacherScores = [];
+ const safeText=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+
+        // --- UTILS ---
+        const shuffleArray = (array) => {
+            let currentIndex = array.length, randomIndex;
+            while (currentIndex !== 0) {
+                randomIndex = Math.floor(Math.random() * currentIndex);
+                currentIndex--;
+                [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+            }
+            return array;
+        };
+
+        const formatChem = (value) => {
+            if (!value) return '';
+            let text=String(value).replace(/®|->/g,'→').replace(/¬|<-/g,'←');
+            const ions=[];
+            const hold=(html)=>{const key='\uE000'+ions.length+'\uE001';ions.push(html);return key;};
+            // Distinguish atom counts from charges before formatting subscripts.
+            text=text.replace(/\b(SO4|CO3|SO3|PO4)\s*(?:\^\{?)?([234])[-−–]\}?/g,(_,group,charge)=>hold(group.replace(/\d+/g,n=>'<sub>'+n+'</sub>')+'<sup>'+charge+'−</sup>'));
+            text=text.replace(/\b(Fe|Cu|Ca|Mg|Zn|Al|Ba)([123])\+/g,(_,element,charge)=>hold(element+'<sup>'+charge+'+</sup>'));
+            text=text.replace(/\b(Na|K|Ag|H|NH4|Cl|Br|I|OH|NO3|HCO3)([+−-])(?=[\s.,;:)]|$)/g,(_,group,charge)=>hold(group.replace(/\d+/g,n=>'<sub>'+n+'</sub>')+'<sup>'+charge.replace('-','−')+'</sup>'));
+            text=text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+            text=text.replace(/\bt[o0](?=[,\s)]|$)/g,'t°');
+            text=text.replace(/([CHONR])((?:\d*[nm])(?:[+-]\d+)?|mn)(?=[A-Z]|[\s.,;:()′’']|$)/g,'$1<sub>$2</sub>');
+            text=text.replace(/([A-Z][a-z]?|[\])])(\d+)/g,'$1<sub>$2</sub>');
+            text=text.replace(/([\])])([nm])(?=[\s.,;:)]|$)/g,'$1<sub>$2</sub>');
+            return text.replace(/\uE000(\d+)\uE001/g,(_,i)=>ions[Number(i)]);
+        };
+        // --- 146 CÂU HỎI HÓA HỌC 12 ESTER - LIPID ---
+        const originalQuestions = [
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 1,
+    "sourceSection": "amino-acid",
+    "q": "Amino acid là hợp chất hữu cơ trong phân tử",
+    "options": [
+      "chứa nhóm carboxyl và nhóm amino.",
+      "chỉ chứa nhóm amino.",
+      "chỉ chứa nhóm carboxyl.",
+      "chỉ chứa nitrogen hoặc carbon."
+    ],
+    "correct": 0,
+    "explanation": "Amino acid chứa đồng thời nhóm amino –NH₂ và nhóm carboxyl –COOH."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 3,
+    "sourceSection": "amino-acid",
+    "q": "Amino acid thiết yếu là các amino acid",
+    "options": [
+      "có thể được tổng hợp bởi cơ thể con người.",
+      "phải được lấy thông qua chế độ ăn uống.",
+      "không cần thiết cho sức khoẻ con người.",
+      "chỉ được tìm thấy trong thực phẩm có nguồn gốc thực vật."
+    ],
+    "correct": 1,
+    "explanation": "Amino acid thiết yếu phải được cung cấp qua thức ăn vì cơ thể không tự tổng hợp đủ."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 4,
+    "sourceSection": "amino-acid",
+    "q": "Công thức của glycine là",
+    "options": [
+      "H2NCH2COOH",
+      "CH3NH2",
+      "C2H5NH2",
+      "H2NCH(CH3)COOH"
+    ],
+    "correct": 0,
+    "explanation": "Glycine là amino acid đơn giản nhất: H₂N–CH₂–COOH."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 5,
+    "sourceSection": "amino-acid",
+    "q": "Alanine có công thức là",
+    "options": [
+      "H2N-CH2-CH2-COOH.",
+      "C6H5-NH2.",
+      "CH3-CH(NH2)-COOH.",
+      "H2N-CH2-COOH"
+    ],
+    "correct": 2,
+    "explanation": "Alanine có gốc CH₃: CH₃–CH(NH₂)–COOH."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 6,
+    "sourceSection": "amino-acid",
+    "q": "Acid glutamic có công thức là",
+    "options": [
+      "NH2-CH2COOH",
+      "H2N[CH2]4CH(NH2)-COOH",
+      "HOOC(CH2)2CH(NH2)COOH",
+      "H2NCH(CH3)COOH"
+    ],
+    "correct": 2,
+    "explanation": "Glutamic acid có hai nhóm –COOH: HOOC–(CH₂)₂–CH(NH₂)–COOH."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 10,
+    "sourceSection": "amino-acid",
+    "q": "Hợp chất H2NCH2COOH có tên là",
+    "options": [
+      "valine.",
+      "lysine.",
+      "alanine.",
+      "glycine."
+    ],
+    "correct": 3,
+    "explanation": "H₂N–CH₂–COOH là glycine, còn gọi là aminoacetic acid."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 11,
+    "sourceSection": "amino-acid",
+    "q": "Alanine có công thức là",
+    "options": [
+      "C6H5-NH2.",
+      "CH3-CH(NH2)-COOH.",
+      "H2N-CH2-COOH.",
+      "H2N-CH2-CH2-COOH."
+    ],
+    "correct": 1,
+    "explanation": "Alanine: CH₃–CH(NH₂)–COOH."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 12,
+    "sourceSection": "amino-acid",
+    "q": "Chất X có công thức H2N-CH(CH3)COOH. Tên gọi của X là",
+    "options": [
+      "glycine.",
+      "valine.",
+      "alanine.",
+      "lysine."
+    ],
+    "correct": 2,
+    "explanation": "Gốc CH₃ gắn vào carbon α giúp nhận ra alanine."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 11,
+    "sourceSection": "amino-acid",
+    "q": "Số nhóm carboxyl và amino trong một phân tử lysine lần lượt là",
+    "options": [
+      "1 và 2.",
+      "2 và 3.",
+      "2 và 2.",
+      "2 và 1."
+    ],
+    "correct": 0,
+    "explanation": "Lysine: H₂N–(CH₂)₄–CH(NH₂)–COOH, có 1 nhóm –COOH và 2 nhóm –NH₂."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 24,
+    "sourceSection": "amino-acid",
+    "q": "Chất rắn không màu, dễ tan trong nước, kết tinh ở điều kiện thường là",
+    "options": [
+      "C6H5NH2.",
+      "H2NCH2COOH.",
+      "CH3NH2.",
+      "C2H5OH."
+    ],
+    "correct": 1,
+    "explanation": "Glycine tồn tại chủ yếu dạng ion lưỡng cực, là chất rắn kết tinh."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 25,
+    "sourceSection": "amino-acid",
+    "q": "Ở điều kiện thường, chất nào sau đây là chất rắn?",
+    "options": [
+      "Dimethylamine.",
+      "Ethylamine.",
+      "Glycine.",
+      "Methylamine."
+    ],
+    "correct": 2,
+    "explanation": "Glycine là chất rắn; các amine còn lại đều là khí ở điều kiện thường."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 26,
+    "sourceSection": "amino-acid",
+    "q": "Tính chất nào sau đây là tính chất vật lí đặc trưng của amino acid?",
+    "options": [
+      "Nhiệt độ nóng chảy cao.",
+      "Không hoà tan trong nước.",
+      "Là chất khí ở nhiệt độ phòng.",
+      "Có độc tính rất cao."
+    ],
+    "correct": 0,
+    "explanation": "Tương tác giữa các ion lưỡng cực làm amino acid có nhiệt độ nóng chảy cao."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 28,
+    "sourceSection": "amino-acid",
+    "q": "Ở điều kiện thường, trạng thái tồn tại của amino acid là",
+    "options": [
+      "thể lỏng.",
+      "thể khí.",
+      "thể rắn.",
+      "thể rắn và lỏng."
+    ],
+    "correct": 2,
+    "explanation": "Amino acid thường là chất rắn kết tinh ở điều kiện thường."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 29,
+    "sourceSection": "amino-acid",
+    "q": "Các amino acid tồn tại ở trạng thái ion lưỡng cực, do đó chúng",
+    "options": [
+      "có nhiệt độ nóng chảy cao và tan tốt trong nước.",
+      "có nhiệt độ nóng chảy cao và ít tan trong nước.",
+      "dễ nóng chảy và tan tốt trong nước.",
+      "dễ nóng chảy và ít tan trong nước."
+    ],
+    "correct": 0,
+    "explanation": "Dạng ion lưỡng cực tạo tương tác mạnh và thuận lợi tương tác với nước."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 30,
+    "sourceSection": "amino-acid",
+    "q": "H2N-CH2-COOH tồn tại chính ở dạng",
+    "options": [
+      "phân tử trung hoà.",
+      "ion lưỡng cực.",
+      "cation.",
+      "anion."
+    ],
+    "correct": 1,
+    "explanation": "Glycine tồn tại chủ yếu dạng ⁺H₃N–CH₂–COO⁻."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 34,
+    "sourceSection": "amino-acid",
+    "q": "Cho hai phản ứng: H2N–CH2–COOH + HCl → [H3N–CH2–COOH]⁺Cl⁻; H2N–CH2–COOH + NaOH → H2N–CH2–COONa + H2O. Hai phản ứng chứng tỏ aminoacetic acid có tính chất nào?",
+    "options": [
+      "chỉ có tính base.",
+      "chỉ có tính acid.",
+      "có tính oxi hoá và tính khử.",
+      "có tính chất lưỡng tính."
+    ],
+    "correct": 3,
+    "explanation": "Nhóm amino nhận H⁺; nhóm carboxyl phản ứng với base: amino acid có tính lưỡng tính."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 35,
+    "sourceSection": "amino-acid",
+    "q": "Tính chất nào sau đây là tính chất hoá học đặc trưng của amino acid?",
+    "options": [
+      "Tính oxi hoá mạnh.",
+      "Tính khử mạnh,",
+      "Tính lưỡng tính.",
+      "Tính acid mạnh."
+    ],
+    "correct": 2,
+    "explanation": "Amino acid có cả nhóm acid và nhóm base nên thể hiện tính lưỡng tính."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 36,
+    "sourceSection": "amino-acid",
+    "q": "Tính lưỡng tính của amino acid thể hiện qua phản ứng với",
+    "options": [
+      "acid mạnh, base mạnh.",
+      "acid, kim loại kiềm.",
+      "alcohol trong môi trường acid mạnh.",
+      "Cu(OH)2, loại phản ứng màu biuret."
+    ],
+    "correct": 0,
+    "explanation": "Tính lưỡng tính thể hiện ở khả năng phản ứng với cả acid mạnh và base mạnh."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 37,
+    "sourceSection": "amino-acid",
+    "q": "Chất X vừa tác dụng được với acid, vừa tác dụng được với base. Chất X là",
+    "options": [
+      "CH3COOH.",
+      "H2NCH2COOH.",
+      "CH3CHO.",
+      "CH3NH2."
+    ],
+    "correct": 1,
+    "explanation": "Glycine có –NH₂ phản ứng với acid và –COOH phản ứng với base."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 45,
+    "sourceSection": "amino-acid",
+    "q": "Quá trình di chuyển của các amino acid trong điện trường được gọi là",
+    "options": [
+      "sự điện di.",
+      "sự điện li.",
+      "sự điện phân.",
+      "sự điện giải."
+    ],
+    "correct": 0,
+    "explanation": "Điện di là sự di chuyển của các tiểu phân mang điện trong điện trường."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 46,
+    "sourceSection": "amino-acid",
+    "q": "Phát biểu nào sau đây là đúng khi nói về tính điện di của amino acid?",
+    "options": [
+      "Trong dung dịch, dạng tồn tại chủ yếu của amino acid chỉ phụ thuộc vào pH của dung dịch.",
+      "Ở pH thấp, amino acid tồn tại chủ yếu ở dạng anion (tích điện âm), di chuyển về điện cực dương trong điện trường.",
+      "Ở pH cao, amino acid tồn tại chủ yếu ở dạng cation (tích điện dương), di chuyển về điện cực âm trong điện trường.",
+      "Tính điện di của amino acid là khả năng di chuyển khác nhau trong điện trường tùy thuộc vào pH của môi trường."
+    ],
+    "correct": 3,
+    "explanation": "pH thấp: dạng cation về cực âm; pH cao: dạng anion về cực dương."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 1,
+    "sourceSection": "peptide",
+    "q": "Peptide là các hợp chất hữu cơ được tạo thành từ các",
+    "options": [
+      "đơn vị glucose.",
+      "acid béo.",
+      "đơn vị α-amino acid.",
+      "đơn vị hydrocarbon."
+    ],
+    "correct": 2,
+    "explanation": "Peptide được tạo từ các đơn vị α-amino acid nối bằng liên kết peptide."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 2,
+    "sourceSection": "peptide",
+    "q": "Nhóm peptide có cấu tạo là",
+    "options": [
+      "– CO – O –",
+      "– CO – NH –.",
+      "– CO – NH2.",
+      "– CO –."
+    ],
+    "correct": 1,
+    "explanation": "Nhóm peptide có cấu tạo –CO–NH–."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 3,
+    "sourceSection": "peptide",
+    "q": "Loại liên kết được hình thành giữa các amino acid trong peptide được gọi là",
+    "options": [
+      "liên kết ion.",
+      "liên kết hydrogen.",
+      "liên kết peptide.",
+      "liên kết cộng hoá trị."
+    ],
+    "correct": 2,
+    "explanation": "Liên kết đặc trưng nối các gốc α-amino acid là liên kết peptide –CO–NH–."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 4,
+    "sourceSection": "peptide",
+    "q": "Tri peptide là hợp chất",
+    "options": [
+      "mà mỗi phân tử có 3 liên kết peptide.",
+      "có liên kết peptide mà phân tử có 3 gốc amino acid giống nhau.",
+      "có liên kết peptide mà phân tử có 3 gốc amino acid khác nhau.",
+      "có 2 liên kết peptide mà phân tử có 3 gốc α-amino acid."
+    ],
+    "correct": 3,
+    "explanation": "Tripeptide mạch hở có 3 gốc α-amino acid và 2 liên kết peptide."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 5,
+    "sourceSection": "peptide",
+    "q": "Trong các chất dưới đây, chất nào là dipeptide ?",
+    "options": [
+      "H2N-CH2-CO-NH-CH2-CH2-COOH.",
+      "H2N-CH2-CO-NH-CH(CH3)-COOH.",
+      "H2N-CH2-CO-NH-CH(CH3)-CO-NH-CH2-COOH.",
+      "H2N-CH(CH3)-CO-NH-CH2-CO-NH-CH(CH3)-COOH"
+    ],
+    "correct": 1,
+    "explanation": "Dipeptide gồm 2 gốc α-amino acid và 1 liên kết peptide; phương án A chứa gốc β-amino acid."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 6,
+    "sourceSection": "peptide",
+    "q": "Chất nào dưới đây là một dipeptide?",
+    "options": [
+      "Gly-Ala.",
+      "Gly-Ala-Val.",
+      "Gly-Gly-Ala-Val.",
+      "Val."
+    ],
+    "correct": 0,
+    "explanation": "Gly–Ala có 2 gốc amino acid nên là dipeptide."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 9,
+    "sourceSection": "peptide",
+    "q": "Trong phân tử Gly – Ala, amino acid đầu C chứa nhóm",
+    "options": [
+      "NO2.",
+      "NH2.",
+      "COOH.",
+      "CHO."
+    ],
+    "correct": 2,
+    "explanation": "Đầu C là đầu có nhóm carboxyl –COOH tự do."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 10,
+    "sourceSection": "peptide",
+    "q": "Chất nào sau đây là tripeptide?",
+    "options": [
+      "Gly-Gly.",
+      "Gly-Ala.",
+      "Ala-Ala-Gly.",
+      "Ala-Gly."
+    ],
+    "correct": 2,
+    "explanation": "Ala–Ala–Gly gồm 3 gốc amino acid nên là tripeptide."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 12,
+    "sourceSection": "peptide",
+    "q": "Chất nào sau đây là dipeptide?",
+    "options": [
+      "Gly-Ala-Gly.",
+      "Gly-Ala.",
+      "Gly-Ala-Ala.",
+      "Ala-Gly-Gly."
+    ],
+    "correct": 1,
+    "explanation": "Gly–Ala có 2 gốc; các phương án khác đều có 3 gốc."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 15,
+    "sourceSection": "peptide",
+    "q": "Hợp chất nào sau đây thuộc loại tripeptide:",
+    "options": [
+      "H2N-CH2CH2CONH-CH2-COOH",
+      "H2N-CH2CH2CONH-CH2CH2COOH",
+      "H2N-CH2CONH-CH(CH3)-COOH",
+      "H2N-CH2CONH-CH2CONH-CH2COOH"
+    ],
+    "correct": 3,
+    "explanation": "H₂N–CH₂–CO–NH–CH₂–CO–NH–CH₂–COOH gồm 3 gốc glycine."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 20,
+    "sourceSection": "peptide",
+    "q": "Tên gọi nào sau đây là của peptide H2NCH2CONHCH(CH3)CONHCH2COOH?",
+    "options": [
+      "Gly-Ala-Gly",
+      "Ala-Gly-Ala",
+      "Gly-Gly-Ala",
+      "Ala-Gly-Gly"
+    ],
+    "correct": 0,
+    "explanation": "Đọc từ đầu N đến đầu C: Gly → Ala → Gly."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 21,
+    "sourceSection": "peptide",
+    "q": "Peptide X có công thức H2N–CH(CH3)–CO–NH–CH2–CO–NH–CH[CH(CH3)2]–COOH. Tên gọi của X là",
+    "options": [
+      "Ala- Ala- Gly",
+      "Ala- Gly- Val",
+      "Gly- Ala- Gly",
+      "Gly- Val- Ala"
+    ],
+    "correct": 1,
+    "explanation": "Gốc bên lần lượt là CH₃, H, CH(CH₃)₂: Ala → Gly → Val."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 24,
+    "sourceSection": "peptide",
+    "q": "Cho peptide X có công thức cấu tạo như hình. Khi thủy phân hoàn toàn X trong môi trường NaOH, sản phẩm hữu cơ có công thức là",
+    "options": [
+      "H2NCH(CH3)COOH và H2NCH2COOH.",
+      "H2NCH(CH3)COONa và H2NCH2COONa.",
+      "H2NCH(CH3)COONa và H2NCH2COOH.",
+      "H2NCH(CH3)COOH và H2NCH2COONa."
+    ],
+    "correct": 1,
+    "explanation": "Thủy phân bằng NaOH tạo muối sodium của alanine và glycine.",
+    "image": "data:image/png;base64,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"
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 27,
+    "sourceSection": "peptide",
+    "q": "Một tripeptide X được cấu thành từ 2 phân tử Ala và 1 phân tử Gly. Công thức cấu tạo của X không thể là",
+    "options": [
+      "Ala-Ala-Gly.",
+      "Ala-Gly-Ala.",
+      "Gly-Ala-Ala.",
+      "Gly-Ala-Gly."
+    ],
+    "correct": 3,
+    "explanation": "Gly–Ala–Gly có 2 Gly và 1 Ala, không đúng thành phần 2 Ala và 1 Gly."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 1,
+    "sourceSection": "peptide",
+    "q": "Cho hexapeptide X: Gly-Ala-Gly-Val-Ala-Gly. Số liên kết peptide có trong X là",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "5 hoặc 6"
+    ],
+    "correct": 2,
+    "explanation": "Peptide mạch hở có n gốc amino acid thì có n − 1 liên kết peptide: 6 − 1 = 5."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 28,
+    "sourceSection": "peptide",
+    "q": "Trong môi trường kiềm, tripeptide tác dụng với Cu(OH)2 cho hợp chất màu",
+    "options": [
+      "vàng.",
+      "tím.",
+      "xanh.",
+      "đỏ."
+    ],
+    "correct": 1,
+    "explanation": "Tripeptide có 2 liên kết peptide nên cho phản ứng biuret màu tím."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 30,
+    "sourceSection": "peptide",
+    "q": "Thuốc thử được dùng để phân biệt Gly-Ala-Gly với Gly-Ala là",
+    "options": [
+      "dung dịch NaOH.",
+      "dung dịch NaCl.",
+      "Cu(OH)2 trong môi trường kiềm.",
+      "dung dịch HCl."
+    ],
+    "correct": 2,
+    "explanation": "Cu(OH)₂ trong kiềm cho màu tím với tripeptide; dipeptide không có phản ứng biuret."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 33,
+    "sourceSection": "peptide",
+    "q": "Mỗi chuỗi polypeptide gồm các đơn vị ...(1)... liên kết với nhau qua ...(2)... theo một trật tự nhất định. Các cụm từ phù hợp cho mỗi khoảng trống trong câu trên lần lượt là",
+    "options": [
+      "α-amino acid và liên kết peptide.",
+      "monosaccharide và liên kết glycoside.",
+      "α-amino acid và liên kết glycoside.",
+      "monosaccharide và liên kết peptide."
+    ],
+    "correct": 0,
+    "explanation": "Chuỗi polypeptide gồm các đơn vị α-amino acid nối qua liên kết peptide."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 9,
+    "sourceSection": "protein",
+    "q": "Các protein khác nhau đảm nhận nhiều vai trò thiết yếu khác nhau với sự sống như xây dựng tế bào, xúc tác cho các quá trình sinh hoá, điều hoà quá trình trao đổi chất, vận chuyển chất, kháng thể,…Protein là hợp chất cao phân tử được tạo thành từ một hay nhiều",
+    "options": [
+      "mắc xích.",
+      "chuỗi polypeptide.",
+      "monomer.",
+      "phân tử."
+    ],
+    "correct": 1,
+    "explanation": "Protein được tạo thành từ một hoặc nhiều chuỗi polypeptide."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 3,
+    "sourceSection": "protein",
+    "q": "Protein đơn giản là protein chỉ tạo thành từ các",
+    "options": [
+      "α- amino acid.",
+      "β- amino acid.",
+      "γ- amino acid.",
+      "δ- amino acid."
+    ],
+    "correct": 0,
+    "explanation": "Protein đơn giản chỉ được tạo từ các đơn vị α-amino acid."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 34,
+    "sourceSection": "protein",
+    "q": "Hợp chất nào sau đây thuộc loại protein?",
+    "options": [
+      "Saccharose.",
+      "Triglyceride.",
+      "Albumin.",
+      "Cellulose."
+    ],
+    "correct": 2,
+    "explanation": "Albumin là protein; các chất còn lại thuộc carbohydrate hoặc lipid."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 35,
+    "sourceSection": "protein",
+    "q": "Dung dịch lòng trắng trứng gọi là dung dịch:",
+    "options": [
+      "Albumin",
+      "Insulin",
+      "Cazein",
+      "Hemoglobin"
+    ],
+    "correct": 0,
+    "explanation": "Albumin là protein chủ yếu thường xét trong lòng trắng trứng."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 36,
+    "sourceSection": "protein",
+    "q": "Chất cơ sở để hình thành nên các phân tử protein đơn giản là",
+    "options": [
+      "amino acid.",
+      "acid béo.",
+      "các loại đường.",
+      "tinh bột."
+    ],
+    "correct": 0,
+    "explanation": "Các đơn vị α-amino acid tạo nên protein đơn giản."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 39,
+    "sourceSection": "protein",
+    "q": "Protein nào sau đây không phải là protein dạng sợi?",
+    "options": [
+      "Amylase.",
+      "Collagen.",
+      "Fibroin.",
+      "Keratin."
+    ],
+    "correct": 0,
+    "explanation": "Amylase là protein hình cầu; collagen, fibroin và keratin là protein dạng sợi."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 6,
+    "sourceSection": "protein",
+    "q": "Protein hình cầu tan được trong nước tạo dung dịch keo như",
+    "options": [
+      "fibroin của tơ tằm, mạng nhện...",
+      "Collagen (có ở da, sụn)",
+      "Myosin (có ở cơ bắp).",
+      "Hemoglobin (có ở máu)"
+    ],
+    "correct": 3,
+    "explanation": "Hemoglobin là protein hình cầu, có trong máu."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 7,
+    "sourceSection": "protein",
+    "q": "Protein hình cầu tan được trong nước tạo dung dịch keo như",
+    "options": [
+      "α-keratin (có ở tóc, móng, sừng).",
+      "Collagen (có ở da, sụn).",
+      "albumin (có ở lòng trắng trứng).",
+      "Myosin (có ở cơ bắp)."
+    ],
+    "correct": 2,
+    "explanation": "Albumin trong lòng trắng trứng là protein hình cầu, tạo dung dịch keo trong nước."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 42,
+    "sourceSection": "protein",
+    "q": "Sản phẩm cuối cùng của quá trình thủy phân các protein đơn giản nhờ chất xúc tác thích hợp là",
+    "options": [
+      "α-aminoacid.",
+      "β-aminoacid.",
+      "carboxylic acid.",
+      "ester."
+    ],
+    "correct": 0,
+    "explanation": "Thủy phân hoàn toàn protein đơn giản thu được các α-amino acid."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 43,
+    "sourceSection": "protein",
+    "q": "Cho lòng trắng trứng vào Cu(OH)2 thấy xuất hiện màu",
+    "options": [
+      "vàng.",
+      "đen.",
+      "đỏ.",
+      "tím."
+    ],
+    "correct": 3,
+    "explanation": "Protein phản ứng với Cu(OH)₂ trong môi trường kiềm tạo màu tím biuret."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 44,
+    "sourceSection": "protein",
+    "q": "Trong môi trường kiềm, protein có phản ứng màu biuret với",
+    "options": [
+      "Mg(OH)2.",
+      "KCl.",
+      "NaCl.",
+      "Cu(OH)2."
+    ],
+    "correct": 3,
+    "explanation": "Thuốc thử phản ứng biuret là Cu(OH)₂ trong môi trường kiềm."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 45,
+    "sourceSection": "protein",
+    "q": "Hiện tượng xảy ra khi cho đồng (II) hydroxide vào dung dịch lòng trắng trứng:",
+    "options": [
+      "Xuất hiện màu vàng",
+      "Xuất hiện màu tím đặc trưng",
+      "Xuất hiện màu đỏ",
+      "Xuất hiện màu nâu"
+    ],
+    "correct": 1,
+    "explanation": "Cu(OH)₂ tạo phức màu tím với các liên kết peptide trong protein."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 47,
+    "sourceSection": "protein",
+    "q": "Sự kết tủa protein bằng nhiệt được gọi là",
+    "options": [
+      "Sự đông rắn",
+      "Sự đông đặc",
+      "Sự đông kết",
+      "Sự đông tụ"
+    ],
+    "correct": 3,
+    "explanation": "Protein kết tủa khi đun nóng gọi là sự đông tụ."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 48,
+    "sourceSection": "protein",
+    "q": "Cho lòng trắng trứng vào nước, sau đó đun sôi. Hiện tượng xảy ra là",
+    "options": [
+      "xuất hiện kết tủa màu đỏ gạch.",
+      "xuất hiện dung dịch màu tím.",
+      "lòng trắng trứng sẽ đông tụ lại.",
+      "xuất hiện dung dịch màu xanh lam."
+    ],
+    "correct": 2,
+    "explanation": "Đun nóng làm protein trong lòng trắng trứng biến tính và đông tụ."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 49,
+    "sourceSection": "protein",
+    "q": "Hiện tượng riêu cua nổi lên khi nấu canh cua là do:",
+    "options": [
+      "Sự đông kết",
+      "Sự đông tụ",
+      "Sự đông rắn",
+      "Sự đông đặc"
+    ],
+    "correct": 1,
+    "explanation": "Riêu cua nổi lên do protein bị đông tụ khi đun nóng."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 50,
+    "sourceSection": "protein",
+    "q": "Khi nấu món canh làm từ thịt cua, tôm, tép có nhiều mảng thịt đóng rắn lại. Hiện tượng trên gây ra bởi tính chất nào sau đây?",
+    "options": [
+      "Sự đông tụ protein bởi sự thay đổi pH.",
+      "Sự đông tụ protein bởi nhiệt độ.",
+      "Kết tủa carbonate của các chất khoáng có trong vỏ.",
+      "Sự thuỷ phân protein bởi nhiệt độ."
+    ],
+    "correct": 1,
+    "explanation": "Nhiệt độ tăng làm protein trong thịt cua, tôm, tép đông tụ."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 51,
+    "sourceSection": "protein",
+    "q": "Dung dịch protein hoà tan được chất rắn nào sau đây?",
+    "options": [
+      "Al(OH)3.",
+      "Cu(OH)2",
+      "CuO.",
+      "Al2O3."
+    ],
+    "correct": 1,
+    "explanation": "Protein hòa tan Cu(OH)₂ trong môi trường kiềm và tạo phức màu tím."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 52,
+    "sourceSection": "protein",
+    "q": "Hiện tượng xảy ra khi cho nitric acid đặc vào dung dịch lòng trắng trứng và đun nóng:",
+    "options": [
+      "Xuất hiện màu vàng",
+      "Xuất hiện màu xanh",
+      "Xuất hiện màu trắng",
+      "Xuất hiện màu tím"
+    ],
+    "correct": 0,
+    "explanation": "HNO₃ đặc tác dụng với protein có gốc amino acid thơm tạo sản phẩm màu vàng."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 54,
+    "sourceSection": "protein",
+    "q": "Protein không tham gia loại phản ứng nào dưới đây?",
+    "options": [
+      "Phản ứng thuỷ phân.",
+      "Phản ứng màu với Cu(OH)2.",
+      "Phản ứng màu với HNO3.",
+      "Phản ứng khử thành alcohol."
+    ],
+    "correct": 3,
+    "explanation": "Protein có phản ứng thủy phân và phản ứng màu; không khử thành alcohol như đã nêu."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 55,
+    "sourceSection": "protein",
+    "q": "Tính chất hoá học của peptide và protein đều có",
+    "options": [
+      "phản ứng màu biuret.",
+      "phản ứng thuỷ phân.",
+      "phản ứng trùng ngưng.",
+      "phản ứng trùng hợp."
+    ],
+    "correct": 1,
+    "explanation": "Peptide và protein đều bị thủy phân; dipeptide không cho phản ứng màu biuret."
+  },
+  {
+    "topic": "amino-peptide-protein",
+    "sourceNumber": 56,
+    "sourceSection": "protein",
+    "q": "Trong cơ thể, enzyme có chức năng nào sau đây?",
+    "options": [
+      "Cấu trúc tế bào.",
+      "Chất điện giải .",
+      "Chất dự trữ năng lượng.",
+      "Xúc tác sinh học"
+    ],
+    "correct": 3,
+    "explanation": "Enzyme là chất xúc tác sinh học, làm tăng tốc độ phản ứng trong cơ thể."
+  }
+];
+
+function selectedSet(){return 'amino-peptide-protein';}
+function practiceLabel(){return 'AMINO ACID, PEPTIDE, PROTEIN';}
+function matchesSelectedTopic(q,topic){return true;}
+function updateTopicCount(){const t='polymer';const countElement=document.getElementById('topic-count');if(countElement)countElement.textContent=originalQuestions.filter(q=>matchesSelectedTopic(q,t)).length+' câu hỏi • Đảo câu và đáp án';} 
+// --- GAME LOGIC ---
+        let gameQuestions = [];
+        let currentIndex = 0;
+        let score = 0;
+        let correctCount = 0;
+let answeredCurrent=false;
+let startedAt=0;
+let completedAt=null;
+let sheetSendState="idle";
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const homeQElement = document.getElementById('total-q-home');
+            if (homeQElement) {
+                homeQElement.innerText = originalQuestions.length;
+            }
+        });
+
+        let audioCtx = null;
+        let soundEnabled = true;
+        try { soundEnabled = localStorage.getItem('chem12_sound_enabled') !== 'false'; } catch(e) {}
+        function updateSoundButton(){
+            const button=document.getElementById('sound-toggle');
+            button.textContent=(soundEnabled?'🔊':'🔇')+' Âm thanh: '+(soundEnabled?'Bật':'Tắt');
+            button.setAttribute('aria-pressed',String(soundEnabled));
+            button.setAttribute('aria-label','Âm thanh: '+(soundEnabled?'Bật':'Tắt'));
+            button.title=soundEnabled?'Bấm để tắt âm thanh':'Bấm để bật âm thanh';button.dataset.icon=soundEnabled?'🔊':'🔇';
+        }
+        function toggleSound(){
+            soundEnabled=!soundEnabled;
+            try{localStorage.setItem('chem12_sound_enabled',String(soundEnabled));}catch(e){}
+            if(audioCtx&&!soundEnabled){audioCtx.close().catch(()=>{});audioCtx=null;}
+            updateSoundButton();
+        }
+        document.addEventListener('DOMContentLoaded',updateSoundButton);
+        function playSound(type) {
+            if(!soundEnabled)return;
+            const AudioClass=window.AudioContext||window.webkitAudioContext;
+            if(!AudioClass)return;
+            if(!audioCtx)audioCtx=new AudioClass();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            if (type === 'correct') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(600, now);
+                osc.frequency.linearRampToValueAtTime(1000, now + 0.1);
+                gain.gain.setValueAtTime(0.1, now);
+                gain.gain.linearRampToValueAtTime(0, now + 0.3);
+                osc.start(now);
+                osc.stop(now + 0.3);
+            } else if (type === 'wrong') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(150, now);
+                osc.frequency.linearRampToValueAtTime(100, now + 0.2);
+                gain.gain.setValueAtTime(0.1, now);
+                gain.gain.linearRampToValueAtTime(0, now + 0.3);
+                osc.start(now);
+                osc.stop(now + 0.3);
+            } else if (type === 'win') {
+                const notes = [523, 659, 784, 1046];
+                notes.forEach((f, i) => {
+                    const o = audioCtx.createOscillator();
+                    const g = audioCtx.createGain();
+                    o.connect(g);
+                    g.connect(audioCtx.destination);
+                    o.type = 'square';
+                    o.frequency.value = f;
+                    g.gain.setValueAtTime(0.1, now + i*0.1);
+                    g.gain.linearRampToValueAtTime(0, now + i*0.1 + 0.3);
+                    o.start(now + i*0.1);
+                    o.stop(now + i*0.1 + 0.3);
+                });
+            }
+        }
+
+        // --- HANDLERS ---
+        function checkLogin() {
+            try {
+                let name = document.getElementById('input-name').value.trim();
+                let cls = document.getElementById('input-class').value.trim();
+                let stt = ''; 
+                
+                if (!name) name = "Người chơi";
+                if (!stt) stt = "00";
+                if (!cls) cls = "12";
+                
+                currentPlayer = { name, class: cls, stt };
+                startGame();
+            } catch (err) {
+                console.error(err);
+                alert("Đã có lỗi xảy ra. Vui lòng thử lại.");
+            }
+        }
+
+        function openPasswordModal() {
+            document.getElementById('password-modal').classList.remove('hidden');
+            document.getElementById('pwd-error').classList.add('hidden');
+            document.getElementById('teacher-pwd').value = "";
+            document.getElementById('teacher-pwd').focus();
+        }
+
+        function closePasswordModal() {
+            document.getElementById('password-modal').classList.add('hidden');
+        }
+
+        function verifyTeacherPassword() {
+            const pwd = document.getElementById('teacher-pwd').value;
+            if (pwd === "123456") {
+                closePasswordModal();
+                openTeacherDashboard();
+            } else {
+                document.getElementById('pwd-error').classList.remove('hidden');
+            }
+        }
+
+        function openTeacherDashboard() {
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('teacher-screen').classList.remove('hidden');
+            if (window.listenToScores) window.listenToScores(renderScoreTable);
+        }
+
+        function logoutTeacher() {
+            document.getElementById('teacher-screen').classList.add('hidden');
+            document.getElementById('login-screen').classList.remove('hidden');
+        }
+
+        function renderScoreTable(scores) {
+            const list = document.getElementById('score-list');
+            list.innerHTML = "";
+            if (scores.length === 0) {
+                list.innerHTML = '<div class="text-center text-slate-500 py-10">Chưa có dữ liệu.</div>';
+                return;
+            }
+            scores.forEach((s) => {
+                const date = s.timestamp && typeof s.timestamp.toDate === 'function' ? s.timestamp.toDate().toLocaleString('vi-VN') : 
+                             s.timestamp ? new Date(s.timestamp).toLocaleString('vi-VN') : 'Vừa xong';
+                const row = document.createElement('div');
+                row.className = "grid grid-cols-12 gap-2 bg-slate-800 p-3 items-center hover:bg-slate-750 border-b border-slate-700/50 text-[10px] md:text-sm";
+                row.innerHTML = `
+                    <div class="col-span-1 text-center font-bold text-yellow-300">${safeText(s.stt || '-')}</div>
+                    <div class="col-span-4 font-semibold text-white truncate">${safeText(s.name)}</div>
+                    <div class="col-span-2 text-center text-cyan-300">${safeText(s.class)}</div>
+                    <div class="col-span-2 text-center font-black text-yellow-400 text-lg">${s.score}</div>
+                    <div class="col-span-3 text-right text-slate-400 truncate">${date}</div>
+                `;
+                list.appendChild(row);
+            });
+        }
+
+        function exportToCSV() {
+            if (!teacherScores || teacherScores.length === 0) {
+                const localData = JSON.parse(localStorage.getItem('amino12_scores') || '[]');
+                if(localData.length > 0) teacherScores = localData;
+                else {
+                    alert("Không có dữ liệu!");
+                    return;
+                }
+            }
+            let csv = "data:text/csv;charset=utf-8,STT,Ho Ten,Lop,Diem,Thoi Gian\n";
+            teacherScores.forEach((s) => {
+                const d = s.timestamp ? new Date(s.timestamp).toLocaleString('vi-VN').replace(/,/g,'') : 'Vua xong';
+                csv += `${s.stt || ''},${s.name.replace(/,/g,'')},${safeText(s.class)},${s.score},${d}\n`;
+            });
+            const link = document.createElement("a");
+            link.href = encodeURI(csv);
+            link.download = "Bang_Diem_Hoa_12_5_Chu_De.csv";
+            link.click();
+        }
+
+        function openHomeConfirm(){document.getElementById('home-confirm').hidden=false;}
+        function closeHomeConfirm(){document.getElementById('home-confirm').hidden=true;}
+        function returnToHome(){
+            closeHomeConfirm();
+            document.getElementById('answer-feedback').hidden=true;
+            document.getElementById('game-screen').classList.add('hidden');
+            document.getElementById('game-screen').classList.remove('flex');
+            document.getElementById('end-screen').classList.add('hidden');
+            document.getElementById('end-screen').classList.remove('flex');
+            document.getElementById('login-screen').classList.remove('hidden');
+            gameQuestions=[];currentIndex=0;score=0;correctCount=0;answeredCurrent=false;startedAt=0;completedAt=null;
+            if(audioCtx){audioCtx.close().catch(()=>{});audioCtx=null;}
+            document.getElementById('input-name').focus();
+        }
+        function startGame() {
+            try {
+                startedAt=Date.now();completedAt=null;sheetSendState="idle";document.getElementById("sheet-send-status").textContent="";document.getElementById("send-teacher-result").disabled=false;document.getElementById("send-teacher-result").textContent="Gửi điểm cho GV";
+                // Shuffle Array
+                gameQuestions = shuffleArray(originalQuestions.filter(q=>matchesSelectedTopic(q,'polymer'))); document.getElementById('score').innerText='0';
+                currentIndex = 0;
+                score = 0;
+                correctCount = 0;
+
+                document.getElementById('login-screen').classList.add('hidden');
+                document.getElementById('end-screen').classList.add('hidden');
+                document.getElementById('game-screen').classList.remove('hidden');
+                document.getElementById('game-screen').classList.add('flex');
+                
+                const totalQElement = document.getElementById('total-q');
+                if (totalQElement) {
+                    totalQElement.innerText = gameQuestions.length;
+                }
+                
+                loadQuestion();
+            } catch (err) {
+                console.error(err);
+                alert("Lỗi khởi động game. Vui lòng tải lại trang.");
+            }
+        }
+
+        function fitQuestionText(){
+            const text=document.getElementById('question-text'),box=document.getElementById('question-panel');
+            if(!text||!box||box.clientHeight===0)return;
+            const style=getComputedStyle(box);
+            const available=box.clientHeight-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom);
+            const minSize=window.innerWidth<600?22:28;
+            let low=minSize,high=window.innerWidth<600?42:68,best=minSize;
+            // No font-size transitions: measure the actual rendered size at each step.
+            while(low<=high){const mid=Math.floor((low+high)/2);text.style.fontSize=mid+'px';
+                if(text.scrollHeight<=available+1){best=mid;low=mid+1;}else high=mid-1;
+            }
+            text.style.fontSize=best+'px';
+            box.style.alignItems=text.scrollHeight>available?'flex-start':'center';
+        }
+        document.addEventListener('DOMContentLoaded',()=>{
+            document.fonts?.ready.then(fitQuestionText);
+            new ResizeObserver(()=>requestAnimationFrame(fitQuestionText)).observe(document.getElementById('question-panel'));
+        });
+        function loadQuestion() {
+            try {
+                answeredCurrent=false;
+                document.getElementById('answer-feedback').hidden=true;
+                document.getElementById('next-question').disabled=true;
+                document.getElementById('next-question').textContent=currentIndex===gameQuestions.length-1?'Xem kết quả →':'Câu tiếp theo →';
+                document.getElementById('answer-status').textContent='Chọn đáp án để tiếp tục';
+                if (currentIndex >= gameQuestions.length) {
+                    endGame();
+                    return;
+                }
+
+                const qData = gameQuestions[currentIndex];
+                document.getElementById('current-q').innerText = currentIndex + 1;
+                
+                const questionTextElement = document.getElementById('question-text');
+                if (questionTextElement) {
+                    questionTextElement.innerHTML = formatChem(qData.q)+(qData.image?'<img class="question-structure" src="'+qData.image+'" alt="Công thức cấu tạo trong câu hỏi" onload="fitQuestionText()">':'');
+                    
+                    questionTextElement.className = 'font-black text-center w-full';
+                    const panel=document.getElementById('question-panel');
+                    panel.classList.toggle('long-question',qData.q.length>260);
+                    requestAnimationFrame(fitQuestionText);
+                }
+
+                const infoElement = document.getElementById('player-info');
+                if(infoElement) infoElement.innerText = `${currentPlayer.name} (${currentPlayer.class})`;
+                
+                const pct = (currentIndex / gameQuestions.length) * 100;
+                document.getElementById('progress-bar').style.width = `${pct}%`;
+
+                const container = document.getElementById('options-container');
+                container.innerHTML = '';
+                
+                let currentOptions = qData.options.map((opt, originalIndex) => {
+                    return { 
+                        text: opt, 
+                        image: qData.optionImages?.[originalIndex],
+                        isCorrect: (qData.correctIndices || [qData.correct]).includes(originalIndex) 
+                    };
+                });
+                
+                currentOptions = shuffleArray(currentOptions);
+                
+                currentOptions.forEach((optObj, idx) => {
+                    const btn = document.createElement('button');
+                    
+                    let optTextSize = "text-xl md:text-3xl lg:text-4xl";
+                    if(optObj.text.length > 70) optTextSize = "text-base md:text-xl lg:text-2xl leading-snug";
+                    else if(optObj.text.length > 35) optTextSize = "text-lg md:text-2xl lg:text-3xl leading-snug";
+                    
+                    btn.className = `option-btn w-full h-full p-3 md:p-6 text-left rounded-2xl border-2 border-slate-600 bg-slate-800/50 hover:bg-slate-700 text-white font-bold ${optTextSize} flex items-center animate-fade-in overflow-y-auto custom-scroll`;
+                    btn.style.animationDelay = `${idx * 0.05}s`;
+                    
+                    btn.dataset.isCorrect = optObj.isCorrect;
+
+                    btn.innerHTML = `
+                        <span class="w-10 h-10 md:w-14 md:h-14 lg:w-16 lg:h-16 rounded-full bg-slate-600 flex items-center justify-center font-black mr-3 md:mr-5 shrink-0 text-white border-2 border-slate-500 drop-shadow-md text-lg md:text-2xl lg:text-3xl">${String.fromCharCode(65+idx)}</span>
+                        <span class="flex-grow drop-shadow-sm">${formatChem(optObj.text)}${optObj.image ? `<img class="answer-structure" src="${optObj.image}" alt="Công thức cấu tạo của phương án">` : ""}</span>
+                    `;
+                    
+                    btn.onclick = () => handleAnswer(btn, optObj.isCorrect);
+                    container.appendChild(btn);
+                });
+            } catch (err) {
+                console.error("Error loading question:", err);
+            }
+        }
+
+        function handleAnswer(btn,isCorrect){
+            if(answeredCurrent)return;
+            answeredCurrent=true;
+            document.querySelectorAll('.option-btn').forEach(b=>b.disabled=true);
+            const q=gameQuestions[currentIndex];
+            if(isCorrect){btn.classList.add('correct');correctCount++;score=Number((correctCount/gameQuestions.length*10).toFixed(2));document.getElementById('score').textContent=score;playSound('correct');document.getElementById('answer-status').textContent='Chính xác! Bấm tiếp hoặc vuốt ngang.';}
+            else{btn.classList.add('wrong');document.querySelector('.option-btn[data-is-correct="true"]')?.classList.add('correct');playSound('wrong');document.getElementById('answer-status').textContent='Đọc hướng dẫn rồi bấm tiếp hoặc vuốt ngang.';document.getElementById('feedback-content').innerHTML='<strong>Đáp án đúng: '+formatChem(q.options[q.correct])+(q.optionImages?.[q.correct]?'<img class="hint-structure" src="'+q.optionImages[q.correct]+'" alt="Công thức cấu tạo đúng">':'')+'</strong><br>'+formatChem(explanationFor(q));document.getElementById('answer-feedback').hidden=false;}
+            document.getElementById('next-question').disabled=false;
+        }
+        function nextQuestion(){if(!answeredCurrent)return;currentIndex++;loadQuestion();}
+        document.addEventListener('DOMContentLoaded',()=>{
+            let touch=null;
+            const screen=document.getElementById('game-screen');
+            screen.addEventListener('touchstart',e=>{if(e.touches.length===1)touch={x:e.touches[0].clientX,y:e.touches[0].clientY};},{passive:true});
+            screen.addEventListener('touchend',e=>{if(!touch||!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-touch.x,dy=e.changedTouches[0].clientY-touch.y;touch=null;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5)nextQuestion();},{passive:true});
+            screen.addEventListener('touchcancel',()=>{touch=null;},{passive:true});
+        });
+
+
+function explanationFor(q){return q.explanation || 'Xác định nhóm chức và số liên kết peptide.';}
+function resultMessage(){return ['KẾT QUẢ ÔN TẬP HÓA HỌC 12','Họ và tên: '+currentPlayer.name,'Lớp: '+currentPlayer.class,'Bài: '+practiceLabel(),'Điểm: '+score+'/10','Đúng: '+correctCount+'/'+gameQuestions.length+' câu','Sai: '+(gameQuestions.length-correctCount)+' câu','Chưa làm: 0 câu','Thời gian làm bài: '+Math.round(((completedAt?.getTime()||Date.now())-startedAt)/1000)+' giây','Hoàn thành: '+(completedAt||new Date()).toLocaleString('vi-VN')].join('\n').replace(/\\n/g,'\n');}
+
+const GOOGLE_SHEETS_ENDPOINT='https://script.google.com/macros/s/AKfycbxjcBbioW--ORcK_JXfpIyhL2Cq24mbpftD2eZYSQAk7psq5Esp7Vk8ygoV8UWRE8TP/exec';
+const REVIEW_SHEETS_ENDPOINT='https://script.google.com/macros/s/AKfycbyT_r4lavWdZvljubDlv53BIQgG6dqZZMoAueT4M2ZLIUY33yG7MqHptZMSNsfieME/exec';
+function selectedSheetsEndpoint(){return GOOGLE_SHEETS_ENDPOINT;}
+function buildSheetPayload(){
+ if(!completedAt||!gameQuestions.length)throw new Error('Hãy hoàn thành bài trước khi gửi kết quả.');
+ const elapsed=Math.max(0,Math.round((completedAt.getTime()-startedAt)/1000));
+ return {
+  hoTen:currentPlayer.name.trim(),lop:currentPlayer.class.trim(),diem:String(score),
+  soCauDung:String(correctCount),soCauSai:String(gameQuestions.length-correctCount),
+  soCauChuaLam:'0',tongSoCau:String(gameQuestions.length),
+  thoiGian:Math.floor(elapsed/60)+' phút '+(elapsed%60)+' giây'
+ };
+}
+async function sendTeacherResult(){
+ const endpoint=selectedSheetsEndpoint();
+ if(!endpoint){openResultShare();return;}
+ if(sheetSendState==='sending'||sheetSendState==='sent')return;
+ const button=document.getElementById('send-teacher-result'),status=document.getElementById('sheet-send-status');
+ let payload;
+ try{payload=buildSheetPayload();}catch(e){status.textContent=e.message;return;}
+ if(sheetSendState==='uncertain'&&!confirm('Lần gửi trước chưa xác nhận được và có thể đã được lưu. Hãy kiểm tra bảng điểm trước khi gửi lại. Bạn vẫn muốn gửi lại?'))return;
+ sheetSendState='sending';button.disabled=true;button.textContent='Đang gửi…';status.textContent='Đang gửi kết quả cho giáo viên…';status.className='sending';
+ const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),25000);
+ try{
+  const response=await fetch(endpoint,{method:'POST',body:new URLSearchParams(payload),signal:controller.signal,redirect:'follow'});
+  if(!response.ok)throw new Error('Chưa xác nhận được kết quả.');
+  let result;
+  try{result=await response.json();}catch(e){throw new Error('Chưa nhận được xác nhận từ hệ thống.');}
+  if(result.success!==true){sheetSendState='error';status.textContent=result.message||'Chưa gửi được. Vui lòng thử lại.';status.className='error';button.textContent='Gửi lại kết quả';button.disabled=false;return;}
+  sheetSendState='sent';button.textContent='✓ Đã gửi điểm cho GV';button.disabled=true;
+  status.textContent='Kết quả đã được lưu vào bảng điểm của giáo viên.';status.className='success';
+ }catch(e){
+  sheetSendState='uncertain';button.disabled=false;button.textContent='Gửi lại kết quả';status.className='error';
+  status.textContent='Chưa xác nhận được việc lưu kết quả. Hãy kiểm tra kết nối và nhờ giáo viên kiểm tra bảng điểm trước khi gửi lại.';
+ }finally{clearTimeout(timeout);}
+}
+
+function openResultShare(){document.getElementById('result-message').value=resultMessage();document.getElementById('share-status').textContent='';document.getElementById('share-result').hidden=false;}
+async function shareResult(){const status=document.getElementById('share-status');if(navigator.share){try{await navigator.share({title:'Kết quả Hóa học 12',text:resultMessage()});status.textContent='Đã mở chia sẻ. Kết quả được gửi khi bạn chọn người nhận và xác nhận trong ứng dụng.';}catch(e){status.textContent=e.name==='AbortError'?'Đã hủy chia sẻ.':'Không mở được chia sẻ. Bạn có thể sao chép hoặc tải kết quả.';}}else{status.textContent='Trình duyệt này chưa hỗ trợ chia sẻ trực tiếp. Hãy bấm Sao chép rồi dán vào Zalo/email gửi giáo viên.';}}
+async function copyResult(){try{await navigator.clipboard.writeText(resultMessage());document.getElementById('share-status').textContent='Đã sao chép. Mở Zalo/email, chọn giáo viên và dán kết quả để gửi.';}catch(e){document.getElementById('result-message').select();document.getElementById('share-status').textContent='Chọn nội dung và sao chép thủ công để gửi giáo viên.';}}
+function downloadResult(){const blob=new Blob([resultMessage()],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='Ket_qua_Hoa_hoc_12.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+
+        function endGame() {
+            document.getElementById('game-screen').classList.add('hidden');
+            document.getElementById('game-screen').classList.remove('flex');
+            document.getElementById('end-screen').classList.remove('hidden');
+            document.getElementById('end-screen').classList.add('flex');
+
+            document.getElementById('final-name').innerText = currentPlayer.name;
+            document.getElementById('final-class').innerText = currentPlayer.class;
+            document.getElementById('final-stt').innerText = currentPlayer.stt;
+            completedAt=new Date();document.getElementById('final-score').innerText = score+' / 10';document.getElementById('result-detail').textContent='Đúng '+correctCount+'/'+gameQuestions.length+' câu · Sai '+(gameQuestions.length-correctCount)+' câu';
+
+            playSound('win');
+            
+            const statusEl = document.getElementById('save-status');
+            if(window.saveScore) {
+                window.saveScore(currentPlayer.stt, currentPlayer.name, currentPlayer.class, score, correctCount).then(res => {
+                    if (res.success) {
+                         const modeText = res.mode === 'online' ? '(Online)' : '(Offline)';
+                         statusEl.innerHTML = `<i class="fas fa-check-circle mr-2 text-emerald-400"></i><span class="text-emerald-400">Đã lưu trên trình duyệt này.</span>`;
+                    } else {
+                         statusEl.innerHTML = `<i class="fas fa-exclamation-triangle mr-2 text-red-400"></i><span class="text-red-400">Lỗi lưu.</span>`;
+                    }
+                });
+            } else {
+                statusEl.innerText = "Chế độ Offline";
+            }
+
+            const end = Date.now() + 3000;
+            (function frame() {
+                window.confetti?.({ particleCount: 5, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#4ade80', '#facc15'] });
+                window.confetti?.({ particleCount: 5, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#4ade80', '#facc15'] });
+                if (Date.now() < end) requestAnimationFrame(frame);
+            }());
+        }
+    </script>
+</body>
+</html>
